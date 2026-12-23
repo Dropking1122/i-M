@@ -7,54 +7,27 @@ import Contact from '@/sections/Contact';
 import Footer from '@/components/Footer';
 import BackToTop from '@/components/BackToTop';
 import ScrollProgressBar from '@/components/ScrollProgressBar';
-import TargetCursor from '@/components/TargetCursor';
-import Aurora from '@/components/Aurora';
-import ClickSpark from '@/components/ClickSpark';
-
-// Premium Background Composition
-function CinematicBackground() {
-  return (
-    <div className="fixed inset-0 z-0 pointer-events-none">
-      <Aurora />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#050810]/30 via-[#050810]/70 to-[#050810] pointer-events-none" />
-    </div>
-  );
-}
-
-function SectionDivider({ lineClass, glowHex }: { lineClass: string, glowHex: string }) {
-  return (
-    <div className="w-full flex items-center justify-center py-8 sm:py-16 relative z-10 opacity-70">
-      <div className={`h-px w-full max-w-4xl mx-auto bg-gradient-to-r from-transparent ${lineClass} to-transparent relative flex justify-center items-center`}>
-        <div className="absolute w-32 h-px bg-white/30" />
-        <div className="w-1.5 h-1.5 rounded-full bg-white" style={{ boxShadow: `0 0 10px 2px ${glowHex}, 0 0 20px ${glowHex}` }} />
-      </div>
-    </div>
-  );
-}
+import PixelWorld from '@/components/PixelWorld';
 
 export default function Home() {
   return (
-    <div className="relative min-h-[100dvh] bg-[#050810] text-slate-200 selection:bg-cyan-400 selection:text-black">
+    <div className="relative min-h-[100dvh] bg-[#09090B] text-zinc-200 selection:bg-emerald-500/30 selection:text-white">
       <ScrollProgressBar />
-      <TargetCursor />
-      <ClickSpark sparkColor="#00F0FF" sparkRadius={40} sparkCount={10} />
-      <CinematicBackground />
+      {/* 8-bit backdrop: hills, walking sprite, floating coins/hearts */}
+      <PixelWorld />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-0 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(16,185,129,0.10),transparent)]"
+      />
 
-      <div className="relative z-10 flex flex-col min-h-screen w-full">
-        <Navbar />
-        <main className="flex-grow w-full overflow-hidden">
+      <Navbar />
+      <div aria-hidden="true" className="h-16" />
+
+      <div className="relative z-10 flex min-h-screen flex-col">
+        <main className="flex-grow">
           <Hero />
-          
-          <SectionDivider lineClass="via-cyan-500/40" glowHex="#00F0FF" />
-          
           <Projects />
-          
-          <SectionDivider lineClass="via-purple-500/40" glowHex="#8A2BE2" />
-          
           <Products />
-          
-          <SectionDivider lineClass="via-blue-500/40" glowHex="#0047FF" />
-          
           <Contact />
         </main>
         <Footer />

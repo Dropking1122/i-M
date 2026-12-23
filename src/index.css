@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
@@ -7,300 +6,355 @@
 
 @theme {
   --breakpoint-xs: 30rem;
-  --font-sans: 'Plus Jakarta Sans', sans-serif;
-  --font-display: 'Outfit', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-pixel: 'Press Start 2P', 'JetBrains Mono', monospace;
 }
 
 :root {
-  --bg-primary: #050810;
-  --bg-secondary: #0A0F1E;
-  --bg-card: rgba(14, 20, 38, 0.5);
-  --border-subtle: rgba(255, 255, 255, 0.05);
-  --border-glow: rgba(0, 240, 255, 0.3);
-  
-  --accent-cyan: #00F0FF;
-  --accent-purple: #8A2BE2;
-  --accent-blue: #0047FF;
-  --accent-pink: #FF0055;
+  --bg-primary: #09090b;
+  --bg-surface: #111114;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --accent: #10b981;
 
-  --background: 226 44% 4%;
-  --foreground: 210 40% 98%;
-  --card: 225 33% 8%;
-  --card-foreground: 210 40% 98%;
-  --border: 215 28% 12%;
-  --primary: 184 100% 50%; /* Cyan */
-  --primary-foreground: 226 44% 4%;
-  --muted: 217 33% 17%;
-  --muted-foreground: 215 20% 65%;
-  --radius: 1rem;
+  --background: 240 10% 4%;
+  --foreground: 0 0% 98%;
+  --card: 240 10% 6%;
+  --card-foreground: 0 0% 98%;
+  --border: 240 6% 14%;
+  --primary: 160 84% 39%;
+  --primary-foreground: 240 10% 4%;
+  --muted: 240 5% 15%;
+  --muted-foreground: 240 5% 65%;
+  --radius: 0.875rem;
 }
 
-html, body {
+html,
+body {
   background-color: var(--bg-primary);
-  color: #e2e8f0;
+  color: #e4e4e7;
   font-family: var(--font-sans);
   overflow-x: hidden;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
+/* Subtle architectural grid background */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-/* Custom Target Cursor: hide native cursor on pointer-fine devices */
-body.target-cursor-active,
-body.target-cursor-active * {
-  cursor: none !important;
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+::selection {
+  background: rgba(16, 185, 129, 0.28);
+  color: #fafafa;
 }
 
 /* ════════════════════════════════════════
-   UTILITIES
+   MOTION SYSTEM
 ════════════════════════════════════════ */
 
-.font-display {
-  font-family: var(--font-display);
+/* Scroll reveal: element starts shifted, .is-in flips it */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
 }
 
-/* Glassmorphism & Cards */
-.glass-card {
-  background: var(--bg-card);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--border-subtle);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+@keyframes marquee-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-track {
+  animation: marquee-scroll 34s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
 }
 
-/* Gradient Text */
-.gradient-text-primary {
-  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.pop-in {
+  animation: pop-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.gradient-text-purple {
-  background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+}
+.dot-pulse {
+  animation: dot-pulse 2.6s ease-in-out infinite;
 }
 
-/* Shimmer Shiny Text (reactbits style) */
-.shiny-text {
-  background: linear-gradient(
-    120deg,
-    rgba(255, 255, 255, 0.8) 0%,
-    rgba(255, 255, 255, 1) 20%,
-    rgba(255, 255, 255, 0.3) 40%,
-    rgba(255, 255, 255, 0.8) 60%,
-    rgba(255, 255, 255, 1) 80%,
-    rgba(255, 255, 255, 0.8) 100%
+/* Slow gradient sweep on display copy */
+@keyframes text-flow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.text-flow {
+  background-image: linear-gradient(
+    90deg,
+    #e4e4e7 0%,
+    #10b981 30%,
+    #e4e4e7 55%,
+    #10b981 80%,
+    #e4e4e7 100%
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: shine 4s linear infinite;
+  animation: text-flow 14s linear infinite;
 }
 
-@keyframes shine {
-  to {
-    background-position: 200% center;
-  }
-}
-
-/* Hero name: reactbits "Animated Gradient Text" component, adapted for a heading
-   instead of a pill badge (no border ring / backdrop, just the flowing gradient text). */
-.animated-gradient-text {
+/* Pointer-tracked highlight on cards (desktop only) */
+.card-spot {
   position: relative;
-  margin: 0 auto;
-  display: flex;
-  max-width: fit-content;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  border-radius: 1.25rem;
-  font-weight: 500;
-  transition: box-shadow 0.5s ease-out;
-  overflow: hidden;
-  cursor: default;
 }
-
-.animated-gradient-text.with-border {
-  padding: 0.35rem 0.75rem;
-  backdrop-filter: blur(10px);
-}
-
-.gradient-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border-radius: inherit;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.gradient-overlay::before {
+.card-spot::after {
   content: '';
   position: absolute;
-  left: 0;
-  top: 0;
+  inset: 0;
   border-radius: inherit;
-  width: calc(100% - 2px);
-  height: calc(100% - 2px);
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  background-color: #120f17;
-  z-index: -1;
-}
-
-.text-content {
-  display: inline-block;
-  position: relative;
-  z-index: 2;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-/* Hero-specific gradient + slow flowing animation + soft glow */
-.hero-name-shine .gradient-overlay,
-.hero-name-shine .text-content {
-  background-image: linear-gradient(
-    90deg,
-    var(--accent-cyan) 0%,
-    #4fa8ff 25%,
-    var(--accent-blue) 50%,
-    var(--accent-purple) 75%,
-    var(--accent-cyan) 100%
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(16, 185, 129, 0.1),
+    transparent 65%
   );
-  background-size: 300% 100%;
-  animation: hero-name-gradient-flow 30s linear infinite;
-}
-
-.hero-name-shine {
-  display: inline-flex;
-  filter: drop-shadow(0 0 14px rgba(0, 240, 255, 0.35)) drop-shadow(0 0 28px rgba(0, 113, 255, 0.2));
-  animation: hero-name-glow 5s ease-in-out infinite;
-}
-
-.hero-name-text {
-  font-family: var(--font-display);
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  font-feature-settings: "kern" 1, "liga" 1;
-  text-rendering: optimizeLegibility;
-}
-
-@keyframes hero-name-gradient-flow {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 300% 50%;
-  }
-}
-
-@keyframes hero-name-glow {
-  0%, 100% {
-    filter: drop-shadow(0 0 12px rgba(0, 240, 255, 0.3)) drop-shadow(0 0 24px rgba(0, 113, 255, 0.16));
-  }
-  50% {
-    filter: drop-shadow(0 0 18px rgba(0, 240, 255, 0.5)) drop-shadow(0 0 34px rgba(138, 43, 226, 0.25));
-  }
-}
-
-/* Spotlight Hover Card */
-.spotlight-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--bg-card);
-}
-
-.spotlight-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, var(--border-subtle), transparent);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
   pointer-events: none;
 }
+@media (hover: hover) {
+  .card-spot:hover::after {
+    opacity: 1;
+  }
+}
 
-.spotlight-card::after {
-  content: "";
+/* Anchors clear the sticky header */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* ════════════════════════════════════════
+   8-BIT LAYER (see components/PixelWorld.tsx)
+   Delete this block + PixelWorld import in Home.tsx to fully revert.
+════════════════════════════════════════ */
+
+.px-world {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(16, 185, 129, 0.09), transparent 70%),
+    linear-gradient(180deg, #0a0d0f 0%, #09090b 60%);
+}
+
+/* CRT scanlines + vignette, painted above the sprites only */
+.px-world::after {
+  content: '';
   position: absolute;
   inset: 0;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  background: radial-gradient(
-    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(255, 255, 255, 0.06),
-    transparent 40%
-  );
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.035) 0 1px,
+      transparent 1px 3px
+    );
+  mix-blend-mode: overlay;
+  opacity: 0.5;
+}
+
+/* Foreground layer: coins, hearts, walker. Above content (z-10),
+   below navbar (z-50) and back-to-top (z-40). Never catches clicks. */
+.px-front {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
   pointer-events: none;
+  opacity: 0.92;
 }
 
-.spotlight-card:hover::after {
-  opacity: 1;
+/* Stepped pixel hills, two parallax layers */
+.px-hills {
+  position: absolute;
+  bottom: 88px;
+  left: -2%;
+  width: 104%;
+  height: 190px;
+  background: #0c1512;
+  clip-path: polygon(
+    0% 100%, 0% 62%, 6% 62%, 6% 48%, 13% 48%, 13% 60%, 20% 60%, 20% 40%,
+    27% 40%, 27% 54%, 33% 54%, 33% 68%, 40% 68%, 40% 50%, 47% 50%, 47% 64%,
+    54% 64%, 54% 44%, 61% 44%, 61% 58%, 68% 58%, 68% 72%, 75% 72%, 75% 52%,
+    82% 52%, 82% 66%, 89% 66%, 89% 46%, 95% 46%, 95% 60%, 100% 60%, 100% 100%
+  );
+  animation: px-drift 60s linear infinite alternate;
+}
+.px-hills--far {
+  bottom: 104px;
+  height: 250px;
+  background: #0a110f;
+  opacity: 0.75;
+  animation-duration: 90s;
+  animation-direction: alternate-reverse;
 }
 
-/* Magnetic Button Wrapper */
-.magnetic-btn {
-  display: inline-flex;
-  position: relative;
-  align-items: center;
-  justify-content: center;
-  will-change: transform;
+@keyframes px-drift {
+  from { transform: translateX(-1.5%); }
+  to { transform: translateX(1.5%); }
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg-primary); }
-::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
-
-/* Ripple Effect */
-.ripple-wrap { position: relative; overflow: hidden; }
-
-/* Selection */
-::selection {
-  background: var(--accent-cyan);
-  color: #000;
+/* Ground line + tiled floor */
+.px-ground {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 88px;
+  border-top: 3px solid #10b981;
+  background-color: #0f1a16;
+  background-image:
+    repeating-conic-gradient(#0c1411 0% 25%, #101d18 0% 50%);
+  background-size: 32px 32px;
+  box-shadow: 0 -12px 40px -12px rgba(16, 185, 129, 0.35);
 }
 
-@keyframes star-movement-bottom {
-  0% { transform: translate(0%, 0%); opacity: 1; }
-  100% { transform: translate(-100%, 0%); opacity: 0; }
+/* Walking hero */
+.px-stage {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 88px;
+  height: 0;
 }
-@keyframes star-movement-top {
-  0% { transform: translate(0%, 0%); opacity: 1; }
-  100% { transform: translate(100%, 0%); opacity: 0; }
+.px-walker {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 48px;
+  animation: px-walk-across 28s linear infinite;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.6));
 }
-.animate-star-movement-bottom {
-  animation: star-movement-bottom linear infinite;
+.px-walk {
+  display: block;
+  width: 48px;
+  height: auto;
 }
-.animate-star-movement-top {
-  animation: star-movement-top linear infinite;
+.px-walk--b {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+.px-walk--a { animation: px-frame 0.42s steps(1) infinite, px-bob 0.42s steps(1) infinite; }
+.px-walk--b { animation: px-frame 0.42s steps(1) infinite reverse, px-bob 0.42s steps(1) infinite; }
+
+@keyframes px-bob {
+  0%, 49% { transform: translateY(0); }
+  50%, 100% { transform: translateY(-6%); }
 }
 
-@keyframes gradient {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-.animate-gradient {
-  animation: gradient 8s linear infinite;
+@keyframes px-frame {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
 }
 
+@keyframes px-walk-across {
+  0% { transform: translateX(-56px) scaleX(1); }
+  49.9% { transform: translateX(calc(100vw + 56px)) scaleX(1); }
+  50% { transform: translateX(calc(100vw + 56px)) scaleX(-1); }
+  100% { transform: translateX(-56px) scaleX(-1); }
+}
+
+/* Twinkling pixel stars in the sky */
+.px-star {
+  position: absolute;
+  background: rgba(226, 232, 240, 0.55);
+  animation: px-twinkle 3.4s steps(1) infinite;
+}
+
+@keyframes px-twinkle {
+  0%, 45% { opacity: 0.18; }
+  50%, 100% { opacity: 0.85; }
+}
+
+/* Floating coins: rise, flip, fade */
+.px-coin {
+  position: absolute;
+  animation-name: px-float;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.45));
+}
+.px-heart {
+  position: absolute;
+  animation-name: px-float-soft;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.35));
+}
+
+@keyframes px-float {
+  0% { transform: translateY(0) scaleX(1); opacity: 0; }
+  8% { opacity: 0.9; }
+  25% { transform: translateY(-18vh) scaleX(0.32); }
+  50% { transform: translateY(-34vh) scaleX(1); }
+  75% { transform: translateY(-50vh) scaleX(0.32); }
+  92% { opacity: 0.7; }
+  100% { transform: translateY(-66vh) scaleX(1); opacity: 0; }
+}
+
+@keyframes px-float-soft {
+  0% { transform: translateY(0) scale(0.9); opacity: 0; }
+  15% { opacity: 0.55; }
+  50% { transform: translateY(-20vh) scale(1.05); }
+  85% { opacity: 0.4; }
+  100% { transform: translateY(-40vh) scale(0.9); opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  .px-hills { bottom: 56px; height: 120px; }
+  .px-hills--far { bottom: 66px; height: 160px; }
+  .px-ground { height: 56px; background-size: 24px 24px; }
+  .px-stage { bottom: 56px; }
+  .px-walker, .px-walk { width: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .marquee-track, .dot-pulse, .pop-in { animation: none !important; }
+  .text-flow {
+    animation: none !important;
+    -webkit-text-fill-color: currentColor;
+    background-image: none;
+  }
+  .px-coin, .px-heart, .px-walker, .px-walk, .px-hills, .px-star { animation: none !important; }
+  .px-walk--b { display: none; }
+  .px-walker { transform: translateX(6vw); }
+  .px-star { opacity: 0.5; }
+}

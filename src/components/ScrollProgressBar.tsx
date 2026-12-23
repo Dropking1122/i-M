@@ -18,13 +18,13 @@ export default function ScrollProgressBar() {
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-[70] h-[3px] pointer-events-none bg-transparent">
+    <div className="pointer-events-none fixed left-0 right-0 top-0 z-[70] h-[2px] bg-transparent">
       <div
         ref={barRef}
-        className="h-full w-0"
+        className="h-full w-0 rounded-r-full"
         style={{
-          background: 'linear-gradient(90deg, #3b82f6, #8b5cf6 50%, #06b6d4)',
-          boxShadow: '0 0 8px rgba(139,92,246,0.7)',
+          background: 'linear-gradient(90deg, rgba(16,185,129,0.35), #10b981, #34d399)',
+          boxShadow: '0 0 10px rgba(16,185,129,0.5)',
           transition: 'width 0.08s linear',
         }}
       />

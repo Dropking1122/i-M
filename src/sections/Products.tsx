@@ -1,147 +1,152 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { FaVideo, FaPaintBrush, FaTv, FaFilm, FaShieldAlt, FaPlay, FaWhatsapp, FaGem, FaArrowRight } from 'react-icons/fa';
-import SpotlightCard from '@/components/SpotlightCard';
-import MagneticButton from '@/components/MagneticButton';
-import GradientText from '@/components/GradientText';
+import {
+  FaVideo,
+  FaPaintBrush,
+  FaTv,
+  FaFilm,
+  FaShieldAlt,
+  FaPlay,
+  FaWhatsapp,
+  FaArrowRight,
+} from 'react-icons/fa';
+
+import Reveal from '@/components/Reveal';
 
 const PRODUCTS = [
-  { name: 'CapCut Pro Private',  desc: 'Premium video editing',      Icon: FaVideo,     color: '#FF0055', badge: 'HOT',  img: '/products/capcut.png'       },
-  { name: 'Canva Pro',           desc: 'Design professional',        Icon: FaPaintBrush,color: '#00F0FF', badge: 'BEST', img: '/products/canva.png'        },
-  { name: 'VIU Private',         desc: 'Premium streaming',          Icon: FaTv,        color: '#0047FF',                img: '/products/viu.png'          },
-  { name: 'Alight Motion',       desc: 'Motion graphics editor',     Icon: FaFilm,      color: '#8A2BE2', badge: 'NEW',  img: '/products/alightmotion.png' },
-  { name: 'VPN Tunneling',       desc: 'Secure & fast connection',   Icon: FaShieldAlt, color: '#00F0FF',                img: '/products/vpn.jpg'          },
-  { name: 'Vidio Private',       desc: 'Premium streaming access',   Icon: FaPlay,      color: '#FF0055', badge: 'HOT',  img: '/products/vidio.png'        },
+  {
+    name: 'CapCut Pro Private',
+    desc: 'Editing video tanpa watermark',
+    Icon: FaVideo,
+    badge: 'HOT',
+    img: '/products/capcut.png',
+  },
+  {
+    name: 'Canva Pro',
+    desc: 'Akses template & aset premium',
+    Icon: FaPaintBrush,
+    badge: 'BEST',
+    img: '/products/canva.png',
+  },
+  {
+    name: 'VIU Private',
+    desc: 'Streaming drama bebas iklan',
+    Icon: FaTv,
+    img: '/products/viu.png',
+  },
+  {
+    name: 'Alight Motion',
+    desc: 'Motion graphics & efek pro',
+    Icon: FaFilm,
+    badge: 'NEW',
+    img: '/products/alightmotion.png',
+  },
+  {
+    name: 'VPN Tunneling',
+    desc: 'Koneksi cepat & aman',
+    Icon: FaShieldAlt,
+    img: '/products/vpn.jpg',
+  },
+  {
+    name: 'Vidio Private',
+    desc: 'Akses tayangan olahraga & film',
+    Icon: FaPlay,
+    badge: 'HOT',
+    img: '/products/vidio.png',
+  },
 ];
 
-function ProductIcon({ product }: { product: typeof PRODUCTS[number] }) {
+function ProductThumb({ product }: { product: (typeof PRODUCTS)[number] }) {
   const [imgFailed, setImgFailed] = useState(false);
 
-  if (product.img && !imgFailed) {
-    return (
-      <div
-        className="relative w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0 transition-transform duration-500 group-hover:scale-110 bg-white/10 overflow-hidden backdrop-blur-md border border-white/20"
-        style={{ boxShadow: `0 8px 32px ${product.color}30` }}
-      >
+  return (
+    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-none border-2 border-white/15 bg-[#0a0f0d]">
+      {product.img && !imgFailed ? (
         <img
           src={product.img}
           alt={product.name}
-          className="w-full h-full object-contain p-2"
+          className="h-full w-full object-contain p-1.5"
+          style={{ imageRendering: 'pixelated' }}
           onError={() => setImgFailed(true)}
         />
-        {product.badge && (
-          <span
-            className="absolute -top-1 -right-1 text-[9px] font-black px-2 py-0.5 rounded-bl-xl text-white shadow-lg z-10"
-            style={{ background: product.color, boxShadow: `0 2px 10px ${product.color}` }}
-          >
-            {product.badge}
-          </span>
-        )}
-      </div>
-    );
-  }
-
-  return (
-    <div
-      className="relative w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0 transition-transform duration-500 group-hover:scale-110"
-      style={{
-        background: `linear-gradient(135deg, ${product.color}20, transparent)`,
-        border: `1px solid ${product.color}40`,
-        color: product.color,
-        boxShadow: `0 8px 32px ${product.color}20`
-      }}
-    >
-      <product.Icon size={28} />
-      {product.badge && (
-        <span
-          className="absolute -top-1 -right-1 text-[9px] font-black px-2 py-0.5 rounded-bl-xl text-white shadow-lg z-10"
-          style={{ background: product.color, boxShadow: `0 2px 10px ${product.color}` }}
-        >
-          {product.badge}
-        </span>
+      ) : (
+        <product.Icon size={18} className="text-emerald-400" />
       )}
     </div>
   );
 }
 
 export default function Products() {
+  const handleSpot = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  };
+
   return (
-    <section id="products" className="py-24 px-4 sm:px-6 relative z-10">
-      <div className="max-w-6xl mx-auto">
-
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
-          <motion.div 
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="max-w-2xl"
-          >
-            <div className="mb-6">
-              <GradientText colors={["#8A2BE2", "#FF0055", "#8A2BE2"]} animationSpeed={4} showBorder={true} className="px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase shadow-[0_0_15px_rgba(138,43,226,0.15)] bg-purple-500/10">
-                <span className="flex items-center gap-2"><FaGem size={12} /> Premium Subscriptions</span>
-              </GradientText>
-            </div>
-            <h2 className="text-4xl md:text-5xl lg:text-7xl font-black tracking-tighter text-white mb-6">
-              Produk <span className="gradient-text-purple">Digital</span>
-            </h2>
-            <p className="text-slate-400 text-base md:text-lg leading-relaxed">
-              Akses premium ke aplikasi terbaik untuk kreator, profesional, dan hiburan tanpa batas dengan harga terjangkau.
+    <section id="products" className="scroll-mt-16 border-t border-white/[0.08] py-16 sm:py-24">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="font-pixel text-[9px] uppercase tracking-widest text-emerald-400">
+              02 / Produk Digital
             </p>
-          </motion.div>
+            <h2 className="mt-3 font-pixel text-[0.95rem] font-normal leading-relaxed text-white sm:text-[1.45rem]">
+              Langganan Premium
+            </h2>
+            <p className="mt-2 max-w-xl text-sm text-zinc-400 sm:text-base">
+              Akses aplikasi kreatif &amp; hiburan siap pakai, proses cepat via WhatsApp.
+            </p>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+          <a
+            href="https://wa.me/6288214672165"
+            target="_blank"
+            rel="noreferrer"
+            className="group inline-flex min-h-[42px] items-center justify-center gap-2 self-start rounded-none border-2 border-emerald-400/40 bg-emerald-500/10 px-4 py-2 font-pixel text-[9px] leading-relaxed text-emerald-300 shadow-[3px_3px_0_0_rgba(16,185,129,0.3)] transition hover:-translate-y-0.5 hover:border-emerald-400/70 hover:shadow-[4px_4px_0_0_rgba(16,185,129,0.5)] active:translate-y-0.5 sm:self-auto"
           >
-            <MagneticButton 
-              as="a" 
-              href="https://wa.me/6288214672165" 
-              target="_blank"
-              className="px-8 py-4 text-sm font-bold shadow-[0_0_20px_rgba(138,43,226,0.2)]"
-              primary
-            >
-              Order Sekarang <FaArrowRight size={14} className="ml-2" />
-            </MagneticButton>
-          </motion.div>
-        </div>
+            Tanya Stok
+            <FaArrowRight
+              size={11}
+              className="transition-transform group-hover:translate-x-0.5"
+            />
+          </a>
+        </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {PRODUCTS.map((product, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.05 }}
-            >
-              <SpotlightCard
-                as="button"
-                className="group w-full p-5 sm:p-6 rounded-[1.5rem] border border-white/5 bg-[#0A0F1E]/60 backdrop-blur-xl flex items-center gap-5 cursor-pointer hover:border-white/10 hover:bg-[#0A0F1E]/80 transition-all text-left"
-                onClick={() => window.open('https://wa.me/6288214672165', '_blank')}
-                ariaLabel={`Order ${product.name} via WhatsApp`}
+            <Reveal key={product.name} delay={idx * 50} className="h-full">
+              <a
+                href={`https://wa.me/6288214672165?text=${encodeURIComponent(
+                  `Halo kak, mau order ${product.name}`
+                )}`}
+                target="_blank"
+                rel="noreferrer"
+                onMouseMove={handleSpot}
+                className="card-spot group flex min-h-[76px] h-full items-center gap-3.5 rounded-none border-2 border-white/[0.12] bg-[#0d1210] p-4 shadow-[5px_5px_0_0_rgba(0,0,0,0.5)] transition duration-200 hover:-translate-y-1 hover:border-emerald-400/60 hover:shadow-[5px_5px_0_0_rgba(16,185,129,0.4)]"
               >
-                <ProductIcon product={product} />
+                <ProductThumb product={product} />
 
-                <div className="flex-1 min-w-0">
-                  <h3 className="font-bold text-white text-lg truncate group-hover:text-purple-400 transition-colors">
-                    {product.name}
-                  </h3>
-                  <p className="text-sm text-slate-400 mt-1 truncate group-hover:text-slate-300 transition-colors">
-                    {product.desc}
-                  </p>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <h3 className="truncate font-pixel text-[9px] leading-relaxed text-white transition-colors group-hover:text-emerald-400">
+                      {product.name}
+                    </h3>
+                    {product.badge && (
+                      <span className="shrink-0 rounded-none border-2 border-emerald-400/30 bg-emerald-500/10 px-1 py-0.5 font-pixel text-[8px] leading-relaxed text-emerald-300">
+                        {product.badge}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-0.5 truncate text-xs text-zinc-400">{product.desc}</p>
                 </div>
 
-                <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 group-hover:bg-purple-500/20 group-hover:text-purple-400 group-hover:border-purple-500/50 shadow-lg">
-                  <FaWhatsapp size={18} />
-                </div>
-              </SpotlightCard>
-            </motion.div>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border-2 border-white/15 bg-[#0a0f0d] text-zinc-400 transition duration-200 group-hover:border-emerald-400/70 group-hover:text-emerald-300">
+                  <FaWhatsapp size={15} />
+                </span>
+              </a>
+            </Reveal>
           ))}
         </div>
-
       </div>
     </section>
   );

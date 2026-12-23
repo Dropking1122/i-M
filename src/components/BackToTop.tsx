@@ -25,7 +25,7 @@ export default function BackToTop() {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.5 }}
           onClick={scrollToTop}
-          className="fixed bottom-24 md:bottom-8 right-6 z-40 w-12 h-12 rounded-full bg-white text-black flex items-center justify-center shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:scale-110 transition-transform"
+          className="fixed bottom-24 md:bottom-8 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-none border-2 border-white bg-white text-zinc-950 shadow-[4px_4px_0_0_#10b981] transition-all hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#10b981] active:translate-y-0.5 active:shadow-[2px_2px_0_0_#10b981]"
           aria-label="Back to top"
         >
           <FaArrowUp size={16} />

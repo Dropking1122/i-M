@@ -1,208 +1,227 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import {
-  FaInstagram, FaWhatsapp, FaTelegram, FaGithub,
-  FaEnvelope, FaArrowRight, FaCheckCircle, FaStar
+  FaInstagram,
+  FaWhatsapp,
+  FaTelegram,
+  FaGithub,
+  FaEnvelope,
+  FaArrowRight,
+  FaStar,
 } from 'react-icons/fa';
-import MagneticButton from '@/components/MagneticButton';
-import BlurText from '@/components/BlurText';
-import RotatingText from '@/components/RotatingText';
-import TiltedCard from '@/components/TiltedCard';
+import Reveal from '@/components/Reveal';
 import CountUp from '@/components/CountUp';
-import StarBorder from '@/components/StarBorder';
 
 const SOCIALS = [
-  { Icon: FaInstagram, href: 'https://instagram.com/revd.cloud',    label: 'Instagram' },
-  { Icon: FaWhatsapp,  href: 'https://wa.me/6288214672165',        label: 'WhatsApp' },
-  { Icon: FaTelegram,  href: 'https://t.me/ValltzID',               label: 'Telegram' },
-  { Icon: FaGithub,    href: 'https://github.com/Dropking1122',     label: 'GitHub' },
-  { Icon: FaEnvelope,  href: 'mailto:me@revdstore.web.id',          label: 'Email' },
+  { Icon: FaInstagram, href: 'https://instagram.com/revdstore.app', label: 'Instagram' },
+  { Icon: FaWhatsapp, href: 'https://wa.me/6288214672165', label: 'WhatsApp' },
+  { Icon: FaTelegram, href: 'https://t.me/ValltzID', label: 'Telegram' },
+  { Icon: FaGithub, href: 'https://github.com/Dropking1122', label: 'GitHub' },
+  { Icon: FaEnvelope, href: 'mailto:me@revdstore.web.id', label: 'Email' },
 ];
 
-const STATS = [
-  { label: 'Projects',  target: 10, suffix: '+'  },
-  { label: 'Years Exp', target: 3,  suffix: '+'  },
-  { label: 'Clients',   target: 200, suffix: '+' },
+const STACK = [
+  'React',
+  'Node.js',
+  'Laravel',
+  'MySQL',
+  'QRIS',
+  'Telegram Bot',
+  'OpenWRT',
+  'Docker',
+  'Nginx',
+  'Tailwind',
 ];
 
-const TITLES = ['Digital Seller', 'Networking', 'Tech Enthusiast', 'Problem Solver', 'Creative Mind'];
-
-const AVATAR_PHOTO = '/avatar.jpg';
+const TESTIMONI_URL =
+  'https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MDU1MzQxNzM3MTcwMzAy?story_media_id=3710789107510843237_68244878136&igsh=MTg4YndhZzAyZjF0bg==';
 
 export default function Hero() {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
-    <section id="home" className="min-h-[100svh] flex flex-col justify-center pt-24 pb-16 px-4 sm:px-6 relative z-10 overflow-hidden">
-      {/* Decorative ambient elements */}
-      <div className="absolute top-1/4 left-10 w-72 h-72 bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-10 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
+    <section id="home" className="relative">
+      <div className="mx-auto max-w-5xl px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-16">
+        <div className="grid items-start gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+          <div>
+            <Reveal>
+              <div className="flex flex-wrap items-center gap-4">
+                <div className="h-14 w-14 shrink-0 overflow-hidden rounded-none border-2 border-emerald-400/40 bg-[#0a0f0d] shadow-[3px_3px_0_0_rgba(16,185,129,0.35)]">
+                  {!imgFailed ? (
+                    <img
+                      src="/avatar.jpg"
+                      alt="Revaldi"
+                      className="h-full w-full object-cover"
+                      style={{ imageRendering: 'pixelated' }}
+                      onError={() => setImgFailed(true)}
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center font-pixel text-[11px] text-emerald-400">
+                      RV
+                    </div>
+                  )}
+                </div>
 
-      <div className="w-full max-w-6xl mx-auto flex flex-col items-center text-center relative z-10">
-
-        <motion.div
-          id="hero-avatar"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mb-10"
-        >
-          <TiltedCard className="w-36 h-36 sm:w-44 sm:h-44 md:w-52 md:h-52 rounded-full p-[2px] bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 cursor-pointer shadow-[0_0_40px_rgba(0,240,255,0.2)]">
-            <div className="w-full h-full rounded-full bg-[#050810] flex items-center justify-center overflow-hidden relative">
-              <div className="absolute inset-0 bg-gradient-to-tr from-cyan-500/20 to-transparent mix-blend-overlay z-10 pointer-events-none" />
-              {!imgFailed ? (
-                <img
-                  src={AVATAR_PHOTO}
-                  alt="Revaldi"
-                  className="w-full h-full object-cover relative z-0"
-                  onError={() => setImgFailed(true)}
-                />
-              ) : (
-                <span className="text-4xl sm:text-6xl font-black gradient-text-primary tracking-tighter relative z-0">RV</span>
-              )}
-            </div>
-          </TiltedCard>
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            className="absolute -bottom-3 left-1/2 -translate-x-1/2"
-          >
-            <StarBorder color="#00F0FF" speed="4s" className="rounded-full shadow-2xl">
-              <div className="bg-[#0A0F1E]/90 backdrop-blur-md px-4 py-2 rounded-full flex items-center justify-center gap-2.5 whitespace-nowrap">
-                <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse shrink-0 shadow-[0_0_8px_#00F0FF]" />
-                <span className="text-[10px] sm:text-xs font-bold text-slate-200 uppercase tracking-wider leading-none mt-0.5">Available</span>
+                <div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="font-pixel text-[14px] leading-relaxed text-white sm:text-[16px]">
+                      Revaldi
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-none border-2 border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-pixel text-[8px] leading-relaxed text-emerald-400">
+                      <span className="dot-pulse h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                      Available
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-sm text-zinc-400">
+                    Web Developer · Automation · Digital Store
+                  </p>
+                </div>
               </div>
-            </StarBorder>
-          </motion.div>
-        </motion.div>
+            </Reveal>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-cyan-400 text-xs sm:text-sm font-bold tracking-[0.25em] uppercase mb-4"
-        >
-          Hi, I&apos;m
-        </motion.p>
+            <Reveal delay={90}>
+              <h1 className="mt-8 max-w-2xl font-pixel text-[0.68rem] font-normal leading-[1.9] tracking-tight text-white sm:text-[1.35rem] sm:leading-[1.7] lg:text-[1.55rem]">
+                Membangun sistem web,{' '}
+                <span className="text-flow">otomasi &amp; produk digital siap pakai.</span>
+              </h1>
+            </Reveal>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex items-center justify-center gap-3 sm:gap-4 text-6xl sm:text-7xl md:text-8xl lg:text-[7rem] font-black tracking-tighter leading-[1.05] mb-6"
-        >
-          <span className="animated-gradient-text hero-name-shine inline-block pb-2">
-            <span className="text-content hero-name-text">Revaldi</span>
-          </span>
-          <FaCheckCircle
-            className="shrink-0 text-blue-500 drop-shadow-[0_0_15px_rgba(59,130,246,0.8)]"
-            style={{ fontSize: 'clamp(1.5rem, 4vw, 3.5rem)' }}
-          />
-        </motion.h1>
+            <Reveal delay={160}>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+                Dari aplikasi bisnis, payment gateway, bot Telegram, sampai layanan digital harian
+                - dirancang cepat, rapi, dan langsung jalan di produksi.
+              </p>
+            </Reveal>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex items-center justify-center gap-2 mb-8"
-        >
-          <span className="text-sm sm:text-lg font-medium text-slate-300">I am a</span>
-          <RotatingText words={TITLES} className="text-sm sm:text-lg font-bold text-cyan-400 ml-1" />
-        </motion.div>
+            <Reveal delay={230}>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <a
+                  href="#projects"
+                className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-none border-2 border-white bg-white px-5 py-2.5 font-pixel text-[11px] font-normal leading-relaxed text-zinc-950 shadow-[4px_4px_0_0_#10b981] transition-all hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#10b981] active:translate-y-0.5 active:shadow-[2px_2px_0_0_#10b981]"
+                >
+                  Lihat Project
+                  <FaArrowRight
+                    size={13}
+                    className="transition-transform group-hover:translate-x-0.5"
+                  />
+                </a>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-base sm:text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-12 leading-relaxed font-medium"
-        >
-          <BlurText
-            text="Digital entrepreneur & tech enthusiast. Menyediakan produk digital premium dan solusi web inovatif. Mari terhubung!"
-            delay={600}
-          />
-        </motion.div>
+                <a
+                  href="https://wa.me/6288214672165"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-none border-2 border-white/15 bg-[#0f1512] px-5 py-2.5 font-pixel text-[11px] leading-relaxed text-white shadow-[4px_4px_0_0_rgba(16,185,129,0.35)] transition-all hover:-translate-y-0.5 hover:border-emerald-400/60 hover:shadow-[6px_6px_0_0_rgba(16,185,129,0.55)] active:translate-y-0.5 active:shadow-[2px_2px_0_0_rgba(16,185,129,0.35)]"
+                >
+                  <FaWhatsapp size={16} className="text-emerald-400" />
+                  Hubungi WhatsApp
+                </a>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mb-16"
-        >
-          <MagneticButton as="a" href="#products" primary className="px-8 py-4 sm:px-10 sm:py-5 text-sm sm:text-base font-bold shadow-[0_0_20px_rgba(0,240,255,0.3)]">
-            View Products <FaArrowRight size={14} className="ml-2" />
-          </MagneticButton>
+                <a
+                  href={TESTIMONI_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-none border-2 border-white/10 px-4 py-2.5 font-pixel text-[10px] leading-relaxed text-zinc-300 shadow-[4px_4px_0_0_rgba(255,255,255,0.08)] transition-all hover:-translate-y-0.5 hover:border-white/25 hover:text-white active:translate-y-0.5"
+                >
+                  <FaStar size={13} className="text-amber-400" />
+                  Testimoni
+                </a>
+              </div>
+            </Reveal>
 
-          <MagneticButton as="a" href="https://wa.me/6288214672165" target="_blank" className="px-8 py-4 sm:px-10 sm:py-5 text-sm sm:text-base font-bold bg-white/5 border border-white/10 hover:bg-white/10">
-            <FaWhatsapp size={18} className="text-green-400 mr-2" /> Contact Me
-          </MagneticButton>
+            <Reveal delay={320}>
+              <div className="mt-10 flex flex-col gap-6 border-t border-white/[0.08] pt-7 sm:flex-row sm:items-center sm:justify-between">
+                <div className="grid grid-cols-3 gap-6 sm:flex sm:items-center sm:gap-10">
+                  <div>
+                    <div className="font-pixel text-[13px] leading-relaxed text-emerald-400 sm:text-base">
+                      <CountUp to={10} suffix="+" duration={1.6} />
+                    </div>
+                    <div className="mt-1 font-mono text-[11px] text-zinc-400">Live Projects</div>
+                  </div>
+                  <div>
+                    <div className="font-pixel text-[13px] leading-relaxed text-emerald-400 sm:text-base">
+                      <CountUp to={3} suffix="+" duration={1.6} delay={0.15} />
+                    </div>
+                    <div className="mt-1 font-mono text-[11px] text-zinc-400">Tahun Pengalaman</div>
+                  </div>
+                  <div>
+                    <div className="font-pixel text-[13px] leading-relaxed text-emerald-400 sm:text-base">
+                      <CountUp to={200} suffix="+" duration={1.8} delay={0.3} />
+                    </div>
+                    <div className="mt-1 font-mono text-[11px] text-zinc-400">Klien Aktif</div>
+                  </div>
+                </div>
 
-          <MagneticButton
-            as="a"
-            href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MDU1MzQxNzM3MTcwMzAy?story_media_id=3710789107510843237_68244878136&igsh=MTg4YndhZzAyZjF0bg=="
-            target="_blank"
-            className="px-6 py-4 sm:px-8 sm:py-5 text-sm sm:text-base font-bold bg-white/5 border border-white/10 hover:bg-white/10"
-          >
-            <FaStar size={16} className="text-pink-400 mr-2" /> Lihat Testimoni
-          </MagneticButton>
-        </motion.div>
+                <div className="flex items-center gap-2">
+                  {SOCIALS.map(({ Icon, href, label }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={label}
+                      title={label}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-none border-2 border-white/15 bg-[#0d1210] text-zinc-400 transition hover:-translate-y-0.5 hover:border-emerald-400/60 hover:text-emerald-300"
+                    >
+                      <Icon size={16} />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.7 }}
-          className="w-full max-w-4xl mx-auto grid grid-cols-3 gap-px bg-white/10 border border-white/10 rounded-[2rem] overflow-hidden backdrop-blur-md shadow-2xl relative"
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10 pointer-events-none" />
-          {STATS.map((stat, i) => (
-            <div key={i} className="flex flex-col items-center justify-center p-6 sm:p-10 bg-[#0A0F1E]/80 hover:bg-[#0A0F1E]/60 transition-colors relative group">
-              <div className="absolute inset-0 bg-gradient-to-t from-cyan-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-              <span className="text-3xl sm:text-5xl md:text-6xl font-display font-black text-white mb-2 sm:mb-3 tracking-tighter drop-shadow-md">
-                <CountUp to={stat.target as number} suffix={stat.suffix} delay={0.8 + i * 0.2} />
-              </span>
-              <span className="text-[9px] sm:text-xs font-bold text-slate-400 uppercase tracking-[0.25em]">
-                {stat.label}
-              </span>
+          {/* Status panel: gives the hero a second focal point on desktop */}
+          <Reveal delay={280} className="hidden lg:block">
+            <div className="group relative overflow-hidden rounded-none border-2 border-white/[0.14] bg-[#0a0f0d] shadow-[8px_8px_0_0_rgba(0,0,0,0.6)]">
+              <div className="flex items-center gap-1.5 border-b-2 border-white/[0.1] bg-[#0d1210] px-4 py-3">
+                <span className="h-2.5 w-2.5 bg-red-500/70" />
+                <span className="h-2.5 w-2.5 bg-amber-400/70" />
+                <span className="h-2.5 w-2.5 bg-emerald-500/70" />
+                <span className="ml-2 font-pixel text-[8px] text-zinc-500">status.sh</span>
+              </div>
+
+              <div className="space-y-1.5 p-5 font-mono text-xs leading-relaxed">
+                <p className="text-zinc-500">
+                  <span className="text-emerald-400">$</span> whoami
+                </p>
+                <p className="text-zinc-300">revaldi - web dev &amp; automation</p>
+
+                <p className="pt-3 text-zinc-500">
+                  <span className="text-emerald-400">$</span> stack
+                </p>
+                <p className="text-zinc-300">react · node · laravel · mysql</p>
+
+                <p className="pt-3 text-zinc-500">
+                  <span className="text-emerald-400">$</span> status
+                </p>
+                <p className="flex items-center gap-2 text-zinc-300">
+                  <span className="dot-pulse h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  open for new projects
+                  <span className="inline-block h-3.5 w-[7px] animate-pulse bg-emerald-400/70" />
+                </p>
+              </div>
+
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(280px_circle_at_80%_0%,rgba(16,185,129,0.09),transparent_70%)]" />
             </div>
-          ))}
-        </motion.div>
+          </Reveal>
+        </div>
+      </div>
 
-        {/* Socials - Fixed floating on desktop */}
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="fixed left-8 top-1/2 -translate-y-1/2 hidden xl:flex flex-col gap-4 z-50"
-        >
-          {SOCIALS.map(({ Icon, href, label }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              className="w-12 h-12 rounded-2xl glass-card flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:scale-110 hover:-translate-y-1 hover:border-cyan-400/50 hover:shadow-[0_0_20px_rgba(0,240,255,0.3)] transition-all duration-300 group relative"
-              aria-label={label}
-            >
-              <Icon size={20} className="group-hover:drop-shadow-[0_0_8px_rgba(0,240,255,0.8)]" />
-              <span className="absolute left-full ml-4 px-2 py-1 bg-white/10 backdrop-blur-md rounded text-xs font-bold text-white opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all pointer-events-none whitespace-nowrap">
-                {label}
+      {/* Stack marquee - coin separator instead of a dot */}
+      <div className="relative border-y-2 border-white/[0.08] bg-[#080b0a]/80 py-3.5">
+        <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+          <div className="marquee-track flex w-max items-center gap-10 pr-10">
+            {[...STACK, ...STACK].map((item, i) => (
+              <span
+                key={`${item}-${i}`}
+                className="flex items-center gap-3 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400"
+              >
+                {item}
+                <span className="h-1.5 w-1.5 bg-amber-400/70 shadow-[0_0_6px_rgba(251,191,36,0.6)]" />
               </span>
-            </a>
-          ))}
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5, duration: 1 }}
-          className="hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-3 opacity-50 hover:opacity-100 transition-opacity"
-        >
-          <span className="text-[10px] font-bold text-cyan-400 uppercase tracking-[0.3em]" style={{ writingMode: 'vertical-rl' }}>Scroll</span>
-          <div className="w-[2px] h-16 bg-gradient-to-b from-cyan-400/50 to-transparent rounded-full" />
-        </motion.div>
-
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
 }
-

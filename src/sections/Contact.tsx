@@ -1,92 +1,79 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { FaInstagram, FaWhatsapp, FaTelegram, FaPaperPlane, FaArrowRight } from 'react-icons/fa';
-import SpotlightCard from '@/components/SpotlightCard';
-import GradientText from '@/components/GradientText';
+import { FaInstagram, FaWhatsapp, FaTelegram, FaArrowRight } from 'react-icons/fa';
+import Reveal from '@/components/Reveal';
 
 const CONTACTS = [
   {
-    name: 'Instagram', handle: '@revd.cloud',
-    Icon: FaInstagram, url: 'https://instagram.com/revd.cloud',
-    color: '#FF0055', desc: 'DM untuk kolaborasi',
+    name: 'WhatsApp',
+    handle: 'REVDSTORE',
+    desc: 'Fast response & order',
+    Icon: FaWhatsapp,
+    url: 'https://wa.me/6288214672165',
   },
   {
-    name: 'WhatsApp', handle: 'REVDSTORE',
-    Icon: FaWhatsapp, url: 'https://wa.me/6288214672165',
-    color: '#00F0FF', desc: 'Fast response',
+    name: 'Instagram',
+    handle: '@revdstore.app',
+    desc: 'Update & kolaborasi',
+    Icon: FaInstagram,
+    url: 'https://instagram.com/revdstore.app',
   },
   {
-    name: 'Telegram', handle: '@ValltzID',
-    Icon: FaTelegram, url: 'https://t.me/ValltzID',
-    color: '#0047FF', desc: 'Diskusi teknis',
+    name: 'Telegram',
+    handle: '@ValltzID',
+    desc: 'Diskusi teknis & project',
+    Icon: FaTelegram,
+    url: 'https://t.me/ValltzID',
   },
 ];
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-24 px-4 sm:px-6 relative z-10 mb-20">
-      <div className="max-w-5xl mx-auto text-center">
-
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-16"
-        >
-          <div className="mb-6">
-            <GradientText colors={["#00F0FF", "#0047FF", "#00F0FF"]} animationSpeed={4} showBorder={true} className="px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase shadow-[0_0_15px_rgba(0,240,255,0.15)] bg-cyan-500/10">
-              <span className="flex items-center gap-2"><FaPaperPlane size={12} /> Connect</span>
-            </GradientText>
-          </div>
-          <h2 className="text-4xl md:text-5xl lg:text-7xl font-black tracking-tighter text-white mb-6">
-            Let's build <span className="gradient-text-primary">something.</span>
-          </h2>
-          <p className="text-slate-400 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
-            Tertarik untuk kolaborasi atau order produk? Pilih platform favoritmu di bawah ini untuk terhubung langsung.
+    <section id="contact" className="scroll-mt-16 border-t border-white/[0.08] py-16 sm:py-24">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <Reveal>
+          <p className="font-pixel text-[9px] uppercase tracking-widest text-emerald-400">
+            03 / Kontak
           </p>
-        </motion.div>
+          <h2 className="mt-3 font-pixel text-[0.95rem] font-normal leading-relaxed text-white sm:text-[1.45rem]">
+            Mari Terhubung
+          </h2>
+          <p className="mt-2 max-w-xl text-sm text-zinc-400 sm:text-base">
+            Butuh web custom, otomasi, atau order produk digital? Pilih kanal yang paling nyaman.
+          </p>
+        </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 max-w-4xl mx-auto">
+        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {CONTACTS.map((contact, idx) => (
-            <motion.a
-              key={idx}
-              href={contact.url}
-              target="_blank"
-              rel="noreferrer"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="block group"
-            >
-              <SpotlightCard className="p-4 sm:p-6 rounded-2xl sm:rounded-[2rem] border border-white/5 bg-[#0A0F1E]/80 backdrop-blur-xl flex flex-row sm:flex-col items-center text-left sm:text-center gap-3 sm:gap-0 hover:bg-[#0A0F1E] hover:border-white/10 transition-all">
-                <div
-                  className="w-11 h-11 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-500 group-hover:-translate-y-2 group-hover:scale-110 sm:mb-6 shadow-lg"
-                  style={{
-                    background: `linear-gradient(135deg, ${contact.color}20, transparent)`,
-                    border: `1px solid ${contact.color}40`,
-                    color: contact.color,
-                    boxShadow: `0 8px 32px ${contact.color}20`
-                  }}
-                >
-                  <contact.Icon className="text-lg sm:text-2xl" />
+            <Reveal key={contact.name} delay={idx * 70} className="h-full">
+              <a
+                href={contact.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex h-full items-center justify-between gap-4 rounded-none border-2 border-white/[0.12] bg-[#0d1210] p-5 shadow-[5px_5px_0_0_rgba(0,0,0,0.5)] transition duration-200 hover:-translate-y-1 hover:border-emerald-400/60 hover:shadow-[5px_5px_0_0_rgba(16,185,129,0.4)]"
+              >
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-none border-2 border-white/15 bg-[#0a0f0d] text-emerald-400 transition duration-200 group-hover:border-emerald-400/70">
+                    <contact.Icon size={18} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-pixel text-[8px] uppercase leading-relaxed text-zinc-500">
+                      {contact.name}
+                    </p>
+                    <p className="truncate font-pixel text-[10px] leading-relaxed text-white transition-colors group-hover:text-emerald-400">
+                      {contact.handle}
+                    </p>
+                    <p className="truncate text-xs text-zinc-400">{contact.desc}</p>
+                  </div>
                 </div>
 
-                <div className="flex-1 min-w-0 sm:mb-6">
-                  <p className="text-[9px] sm:text-[10px] font-bold text-slate-500 tracking-[0.2em] uppercase leading-none mb-1 sm:mb-2">{contact.name}</p>
-                  <p className="font-bold text-white text-sm sm:text-xl truncate mb-0.5 sm:mb-1 group-hover:text-cyan-400 transition-colors">{contact.handle}</p>
-                  <p className="text-xs sm:text-sm text-slate-400 truncate">{contact.desc}</p>
-                </div>
-
-                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-white/50 shrink-0 group-hover:bg-white group-hover:text-black group-hover:border-white transition-all duration-300 shadow-lg">
-                  <FaArrowRight className="text-xs sm:text-sm -rotate-45 group-hover:rotate-0 transition-transform duration-300" />
-                </div>
-              </SpotlightCard>
-            </motion.a>
+                <FaArrowRight
+                  size={13}
+                  className="shrink-0 text-zinc-500 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-emerald-400"
+                />
+              </a>
+            </Reveal>
           ))}
         </div>
-
       </div>
     </section>
   );
